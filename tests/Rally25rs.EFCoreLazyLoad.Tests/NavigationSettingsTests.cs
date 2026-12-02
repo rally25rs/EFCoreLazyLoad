@@ -160,8 +160,9 @@ public partial class NavigationSettingsTests
     [InlineData(LazyLoadMode.Load, false, false)]
     [InlineData(LazyLoadMode.Load, true, true)]
     [InlineData(LazyLoadMode.Throw, false, true)]
-    public void EffectiveSettings_Intercepts_OnlyWhenThrowingOrLogging(LazyLoadMode mode, bool log, bool expected)
-        => Assert.Equal(expected, new EffectiveSettings(mode, log, LogLevel.Warning).Intercepts);
+    [InlineData(LazyLoadMode.NoLazyLoad, true, false)]
+    public void EffectiveSettings_NeedsBeforeLoadCheck_OnlyWhenThrowingOrLogging(LazyLoadMode mode, bool log, bool expected)
+        => Assert.Equal(expected, new EffectiveSettings(mode, log, LogLevel.Warning).NeedsBeforeLoadCheck);
 
     [Fact]
     public void LogStackTrace_IsResolvedLikeTheOtherSettings()

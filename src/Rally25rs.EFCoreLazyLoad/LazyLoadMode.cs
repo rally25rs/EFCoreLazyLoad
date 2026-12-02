@@ -15,4 +15,9 @@ public enum LazyLoadMode
     ///     Use this to find navigations that should have been loaded with <c>Include</c>.
     /// </summary>
     Throw,
+
+    /// <summary>
+    ///     Return the navigation's current value without lazy-loading or logging. Eager and explicit loading still work.
+    /// </summary>
+    NoLazyLoad,
 }

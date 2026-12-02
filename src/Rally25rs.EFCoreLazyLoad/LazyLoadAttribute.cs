@@ -18,7 +18,7 @@ namespace Rally25rs.EFCoreLazyLoad;
 ///         Only reference-type properties (reference and collection navigations) can be lazy loaded.
 ///     </para>
 ///     <para>
-///         How a lazy load behaves (load, log, or throw) is configured for the context with
+///         Navigation access and lazy-load logging are configured for the context with
 ///         <see cref="LazyLoadDbContextOptionsBuilderExtensions.UseLazyLoad(Microsoft.EntityFrameworkCore.DbContextOptionsBuilder, System.Action{LazyLoadOptions}?)" />.
 ///         <see cref="Mode" />, <see cref="LogLazyLoads" />, <see cref="LogLevel" /> and <see cref="LogStackTrace" /> override those settings for
 ///         the marked entity or navigation. Each one is applied only when it is set; settings that are not set use

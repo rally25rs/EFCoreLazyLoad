@@ -27,9 +27,8 @@ internal readonly record struct EffectiveSettings(
     LogLevel LogLevel,
     bool LogStackTrace = true)
 {
-    /// <summary>Whether a lazy load needs any of our handling (otherwise it can go straight to EF).</summary>
-    public bool Intercepts
-        => Mode == LazyLoadMode.Throw || LogLazyLoads;
+    public bool NeedsBeforeLoadCheck
+        => Mode == LazyLoadMode.Throw || (Mode != LazyLoadMode.NoLazyLoad && LogLazyLoads);
 
     public static EffectiveSettings From(LazyLoadOptions options, NavigationOverrides overrides)
         => new(

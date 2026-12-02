@@ -7,5 +7,6 @@ public partial class Parcel
     public int ShipmentId { get; set; }
     public double WeightKg { get; set; }
 
+    [LazyLoad(Mode = LazyLoadMode.NoLazyLoad)]
     public partial Shipment Shipment { get; set; }
 }

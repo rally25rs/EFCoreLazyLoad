@@ -6,10 +6,11 @@ An extension for Entity Framework Core that lets you **optionally lazy-load enti
 
 EF Core leaves a navigation property as `null` unless you explicitly load it with `Include`. Your entity classes usually declare those navigations as non-nullable (`public Address Address { get; set; }`), so the compiler and IntelliSense assume they always have a value. Forget an `Include` and you get a `NullReferenceException` at runtime, often far away from the query that caused it.
 
-This package makes those navigations behave the way their types say they do:
+Choose how a navigation behaves when you read it:
 
 - **Lazy-load mode**: an unloaded navigation is loaded from the database the first time you read it, so it is never unexpectedly `null`.
 - **Throw mode**: reading an unloaded navigation throws a clear `NavigationNotLoadedException` that names the entity and navigation, instead of returning `null`.
+- **NoLazyLoad mode**: reading a navigation returns its current value, which may be `null` even if declared non-nullable. `.Include()`, explicit loading, and EF's relationship fixup still populate the navigation normally.
 - **Logging**: optionally log every time a navigation had to be lazy-loaded (or was blocked), so you can track down and add the missing `Include`s.
 
 ## Requirements
@@ -179,7 +180,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options
     .UseSqlServer(connectionString)
     .UseLazyLoad(lazy =>
     {
-        lazy.Mode = LazyLoadMode.Load;  // or LazyLoadMode.Throw
+        lazy.Mode = LazyLoadMode.Load;
         lazy.LogLazyLoads = true;
     }));
 ```
@@ -209,7 +210,7 @@ var city = customer.Address.City; // Load mode: Address is loaded here, not null
 
 | Option | Default | Description |
 |---|---|---|
-| `Mode` | `LazyLoadMode.Load` | `Load`: load unloaded navigations from the database on first access. `Throw`: throw `NavigationNotLoadedException` instead, without querying the database. |
+| `Mode` | `LazyLoadMode.Load` | `Load`: query on first access. `Throw`: throw `NavigationNotLoadedException` on an unloaded navigation. `NoLazyLoad`: return the current value without querying or logging. |
 | `LogLazyLoads` | `false` | Log a message each time a navigation is lazy-loaded (or blocked in `Throw` mode). |
 | `LogLevel` | `LogLevel.Warning` | The level those messages are logged at. |
 | `LogStackTrace` | `true` | Attach the call stack of the code that read the navigation to each message, so you can find where the lazy load came from. See [Logging](#logging). |

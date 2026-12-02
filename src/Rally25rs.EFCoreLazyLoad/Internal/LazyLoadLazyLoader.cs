@@ -26,7 +26,13 @@ internal sealed class LazyLoadLazyLoader(
 
     public override void Load(object entity, string navigationName = "")
     {
-        if (!TryGetSettings(entity, navigationName, out var settings) || !TryBegin(navigationName))
+        var settings = GetSettings(entity, navigationName);
+        if (settings.Mode == LazyLoadMode.NoLazyLoad)
+        {
+            return;
+        }
+
+        if (!settings.NeedsBeforeLoadCheck || !TryBegin(navigationName))
         {
             base.Load(entity!, navigationName);
             return;
@@ -48,7 +54,13 @@ internal sealed class LazyLoadLazyLoader(
         CancellationToken cancellationToken = default,
         string navigationName = "")
     {
-        if (!TryGetSettings(entity, navigationName, out var settings) || !TryBegin(navigationName))
+        var settings = GetSettings(entity, navigationName);
+        if (settings.Mode == LazyLoadMode.NoLazyLoad)
+        {
+            return;
+        }
+
+        if (!settings.NeedsBeforeLoadCheck || !TryBegin(navigationName))
         {
             await base.LoadAsync(entity!, cancellationToken, navigationName).ConfigureAwait(false);
             return;
@@ -65,21 +77,10 @@ internal sealed class LazyLoadLazyLoader(
         }
     }
 
-    /// <summary>
-    ///     The context's options with the navigation's <see cref="LazyLoadAttribute" /> overrides applied. Returns
-    ///     <see langword="false" /> when the load needs none of our handling and can go straight to EF.
-    /// </summary>
-    private bool TryGetSettings(object? entity, string navigationName, out EffectiveSettings settings)
-    {
-        if (entity is null || string.IsNullOrEmpty(navigationName))
-        {
-            settings = default;
-            return false;
-        }
-
-        settings = EffectiveSettings.From(options, NavigationSettings.GetOverrides(entity.GetType(), navigationName));
-        return settings.Intercepts;
-    }
+    private EffectiveSettings GetSettings(object? entity, string navigationName)
+        => entity is null || string.IsNullOrEmpty(navigationName)
+            ? default // Let EF validate invalid arguments.
+            : EffectiveSettings.From(options, NavigationSettings.GetOverrides(entity.GetType(), navigationName));
 
     private void BeforeLoad(object entity, string navigationName, EffectiveSettings settings)
     {

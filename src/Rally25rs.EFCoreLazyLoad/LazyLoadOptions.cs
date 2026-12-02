@@ -9,7 +9,7 @@ namespace Rally25rs.EFCoreLazyLoad;
 public sealed class LazyLoadOptions
 {
     /// <summary>
-    ///     Whether an unloaded navigation is loaded on access or causes an exception.
+    ///     Whether reading an unloaded navigation loads it, throws, or returns its current value.
     ///     The default is <see cref="LazyLoadMode.Load" />.
     /// </summary>
     public LazyLoadMode Mode { get; set; } = LazyLoadMode.Load;
