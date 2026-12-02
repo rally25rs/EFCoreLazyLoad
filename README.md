@@ -122,6 +122,16 @@ public partial class Customer
 
 The package finds the field by EF Core's backing-field naming convention (`_addresses`, `_Addresses`, `m_addresses`, `m_Addresses` or `addresses`). Accessing `Addresses` loads the collection into that field, then returns it. When the field is a `List<T>` and the property is a read-only type such as `IEnumerable<T>`, `IReadOnlyCollection<T>` or `IReadOnlyList<T>`, the property returns `_addresses.AsReadOnly()`, so callers can't cast it back to the list and change it.
 
+You can also map the field explicitly in `OnModelCreating`. Once EF knows the relationship, use `Navigation` rather than `Property`: `Addresses` is a collection of related entities.
+
+```csharp
+modelBuilder.Entity<Customer>()
+    .Navigation(c => c.Addresses)
+    .HasField("_addresses");
+```
+
+Put `[LazyLoad]` on the `partial` class (as above), or on the get-only `partial` property to opt in just that navigation. The field stays an ordinary, unannotated field. `HasField` tells EF where to put the rows; it doesn't change which field the generated getter reads. For a field outside the naming convention, map it with `HasField` and [call the loader from a custom getter](#collections-with-a-custom-getter).
+
 The field can be nullable (`private List<Address>? _addresses;`). EF Core creates the list when it loads the collection, so the property returns an empty collection, not `null`, when there are no rows.
 
 Code inside the entity that uses the field directly (`_addresses.Count`, `_addresses.Contains(...)`) does **not** trigger a lazy load, and sees an empty list if the collection wasn't loaded. Read through the property, as `AddAddress` does above, whenever the result depends on what's already in the database.

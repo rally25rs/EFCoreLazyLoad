@@ -41,11 +41,12 @@ public class TestDbContext(DbContextOptions<TestDbContext> options) : DbContext(
             .WithOne(p => p.Supplier)
             .HasForeignKey(p => p.SupplierId);
 
-        // DDD-style read-only collection: Order -> Lines, mapped to the private `_lines` field by convention.
+        // DDD-style read-only collection: explicitly map the navigation to the aggregate's list.
         modelBuilder.Entity<Order>()
             .HasMany(o => o.Lines)
             .WithOne(l => l.Order)
             .HasForeignKey(l => l.OrderId);
+        modelBuilder.Entity<Order>().Navigation(o => o.Lines).HasField("_lines");
 
         // A hand-written lazy-loading getter (Parcels, over `_parcels`) and a nullable backing field (Labels, over
         // `_labels`), both mapped by convention.

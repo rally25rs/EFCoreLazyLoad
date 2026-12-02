@@ -27,13 +27,18 @@ public class ReadOnlyCollectionTests(TestDatabaseFixture db)
     }
 
     [Fact]
-    public async Task WithoutInclude_IsLazyLoadedOnceOnFirstAccess()
+    public async Task ExplicitlyMappedBackingField_IsLazyLoadedOnceOnFirstAccess()
     {
         await using var host = db.CreateHost();
         var order = await host.Context.Orders
             .SingleAsync(o => o.Id == TestDatabaseFixture.OrderWithLinesId, Ct);
 
+        var navigation = host.Context.Entry(order).Collection(o => o.Lines);
+        Assert.Equal("_lines", navigation.Metadata.FieldInfo?.Name);
+        Assert.False(navigation.IsLoaded);
+
         var firstAccess = host.Sql.During(() => Assert.Equal(2, order.Lines.Count()));
+        Assert.True(navigation.IsLoaded);
         var secondAccess = host.Sql.During(() => _ = order.Lines.Count());
 
         var sql = Assert.Single(firstAccess);
