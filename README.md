@@ -1,4 +1,4 @@
-# Rally25rs.EFCoreLazyLoad
+# NimbleTools.EFCoreLazyLoad
 
 An extension for Entity Framework Core that lets you **optionally lazy-load entity relations**, and helps you **find places where a relation was accessed without being loaded**.
 
@@ -23,13 +23,13 @@ Choose how a navigation behaves when you read it:
 ### 1. Install the package
 
 ```shell
-dotnet add package Rally25rs.EFCoreLazyLoad
+dotnet add package NimbleTools.EFCoreLazyLoad
 ```
 
 The package is published to GitHub Packages. Add the feed once, with a personal access token that has the `read:packages` scope:
 
 ```shell
-dotnet nuget add source https://nuget.pkg.github.com/rally25rs/index.json --name github --username <github user> --password <token>
+dotnet nuget add source https://nuget.pkg.github.com/nimbletools/index.json --name github --username <github user> --password <token>
 ```
 
 If your repository uses [package source mapping](https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping), map the package to that feed in your `nuget.config`:
@@ -37,7 +37,7 @@ If your repository uses [package source mapping](https://learn.microsoft.com/en-
 ```xml
 <packageSourceMapping>
   <packageSource key="github">
-    <package pattern="Rally25rs.EFCoreLazyLoad" />
+    <package pattern="NimbleTools.EFCoreLazyLoad" />
   </packageSource>
   <!-- your existing nuget.org mapping -->
 </packageSourceMapping>
@@ -48,7 +48,7 @@ If your repository uses [package source mapping](https://learn.microsoft.com/en-
 Add `[LazyLoad]` to the entity class, make the class `partial`, and declare its navigation properties as `partial` without a body. The package implements them for you.
 
 ```csharp
-using Rally25rs.EFCoreLazyLoad;
+using NimbleTools.EFCoreLazyLoad;
 
 [LazyLoad]
 public partial class Customer
@@ -174,7 +174,7 @@ To silence EFLL010 for a property that really shouldn't be lazy-loaded, use `#pr
 ### 3. Enable it on your DbContext
 
 ```csharp
-using Rally25rs.EFCoreLazyLoad;
+using NimbleTools.EFCoreLazyLoad;
 
 builder.Services.AddDbContext<AppDbContext>(options => options
     .UseSqlServer(connectionString)
@@ -259,7 +259,7 @@ public partial class Order
 
 ### Logging
 
-Messages are written under the logger category `Rally25rs.EFCoreLazyLoad`:
+Messages are written under the logger category `NimbleTools.EFCoreLazyLoad`:
 
 | Event ID | Name | When |
 |---|---|---|
@@ -273,8 +273,8 @@ Each message names the entity type and navigation, for example `Lazy-loading nav
 With `LogStackTrace` on (the default), each message also carries the call stack of the code that read the navigation. It is attached as the log entry's exception, a `LazyLoadStackTrace`, so your log provider shows it the same way it shows any exception:
 
 ```
-warn: Rally25rs.EFCoreLazyLoad[1] Lazy-loading navigation 'OrderLine.Product'. Consider loading it up front with .Include() in the query that loaded the entity.
-      Rally25rs.EFCoreLazyLoad.LazyLoadStackTrace: The navigation 'OrderLine.Product' was accessed from:
+warn: NimbleTools.EFCoreLazyLoad[1] Lazy-loading navigation 'OrderLine.Product'. Consider loading it up front with .Include() in the query that loaded the entity.
+      NimbleTools.EFCoreLazyLoad.LazyLoadStackTrace: The navigation 'OrderLine.Product' was accessed from:
          at Shop.OrderLine.get_Product() in OrderLine.LazyLoad.g.cs:line 21
          at Shop.InvoiceService.Render(Order order) in InvoiceService.cs:line 42
          ...

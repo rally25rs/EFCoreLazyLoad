@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/NimbleTools.EFCoreLazyLoad.Sample/NimbleTools.EFCoreLazyLoad.Sample.csproj" />
+    <Project Path="samples/NimbleTools.EFCoreLazyLoad.Specification.Sample/NimbleTools.EFCoreLazyLoad.Specification.Sample.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/NimbleTools.EFCoreLazyLoad.Generators/NimbleTools.EFCoreLazyLoad.Generators.csproj" />
+    <Project Path="src/NimbleTools.EFCoreLazyLoad/NimbleTools.EFCoreLazyLoad.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NimbleTools.EFCoreLazyLoad.Generators.Tests/NimbleTools.EFCoreLazyLoad.Generators.Tests.csproj" />
+    <Project Path="tests/NimbleTools.EFCoreLazyLoad.Specification.Tests/NimbleTools.EFCoreLazyLoad.Specification.Tests.csproj" />
+    <Project Path="tests/NimbleTools.EFCoreLazyLoad.Tests/NimbleTools.EFCoreLazyLoad.Tests.csproj" />
+  </Folder>
+</Solution>

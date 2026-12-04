@@ -67,7 +67,7 @@ jobs:
 
       - name: Pack
         run: >-
-          dotnet pack src/Rally25rs.EFCoreLazyLoad --no-build -c Release -o artifacts/packages
+          dotnet pack src/NimbleTools.EFCoreLazyLoad --no-build -c Release -o artifacts/packages
           -p:RepositoryUrl=${{ github.server_url }}/${{ github.repository }}
           ${VERSION:+-p:Version=$VERSION}
 
